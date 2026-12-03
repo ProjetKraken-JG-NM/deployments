@@ -6,15 +6,15 @@ from airflow.sdk.definitions.template import literal
 
 with DAG(
     dag_id='kraken-bootstrap-prod',
-    schedule='0 6 * * *',
+    schedule='30 6 * * *',
     start_date=datetime(2026, 11, 1),
     catchup=False,
     default_args={"retries": 2, "retry_delay": timedelta(minutes=5)},
-    tags=["kraken", 'commit:9ebec260acb3c227622b04a1fa078769a05b393f'],
+    tags=["kraken", 'commit:88b92aa6564cf440da91619930a0247efc4a3a83'],
 ):
     DockerOperator(
         task_id="run_job",
-        image='ghcr.io/jgbry/kraken-bootstrap@sha256:ceed4c13ddcd1721f9f913bf67b98b417de990d245343b26b404e27d7fc3718d',
+        image='ghcr.io/projetkraken-jg-nm/kraken-bootstrap@sha256:9a7845d9bab73e47905d011b7ec3394870128c5bf56c96d9b0efb677b352a3f1',
         execution_timeout=timedelta(minutes=30),
         mount_tmp_dir=False,
         auto_remove="success",
